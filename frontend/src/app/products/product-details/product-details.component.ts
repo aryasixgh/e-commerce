@@ -9,6 +9,10 @@ import { User } from '../../core/shared/global.model';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../auth/auth.service';
 import { CheckoutService } from '../../checkout/checkout.service';
+import { CartService } from '../../cart/cart.service';
+import { AddReq } from '../../cart/cart.model';
+import { subscribe } from 'node:diagnostics_channel';
+import Swal from 'sweetalert2';
 // import { Router } from 'express';
 
 @Component({
@@ -34,6 +38,7 @@ export class ProductDetailsComponent implements OnInit {
     private authService: AuthService,
     public productService: ProductService,
     public checkoutService: CheckoutService,
+    public cartService: CartService,
   ) {}
 
   ngOnInit(): void {
@@ -55,10 +60,19 @@ export class ProductDetailsComponent implements OnInit {
     // throw new Error('Method not implemented.');
   }
 
-  onAddToCart() {
+  onAddToCart(addBody: AddReq) {
     if (!this.authService.isUserLoggedIn()) {
       this.router.navigate(['/auth/login']);
     } else {
+      this.cartService.addItemToCart(addBody).subscribe({
+        next: (res) => {
+          Swal.fire({
+            title: 'Added to Cart',
+            icon: 'success',
+            confirmButtonText: 'Close',
+          });
+        },
+      });
     }
   }
 

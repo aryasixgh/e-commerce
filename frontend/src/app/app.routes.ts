@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -21,8 +22,14 @@ export const routes: Routes = [
   },
   {
     path: 'checkout',
+    canActivate: [authGuard],
     loadChildren: () =>
       import(`./checkout/checkout.routes`).then((m) => m.CHECKOUT_ROUTES),
+  },
+  {
+    path: 'cart',
+    canActivate: [authGuard],
+    loadChildren: () => import(`./cart/cart.routes`).then((m) => m.CART_ROUTES),
   },
   //   { path: '', redirectTo: 'home' },
 ];

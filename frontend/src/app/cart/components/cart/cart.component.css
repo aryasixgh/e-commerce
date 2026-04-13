@@ -1,0 +1,13 @@
+.cart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.inline {
+  display: flex;
+  gap: 1rem;
+}
+
+.delete {
+  background-color: rgb(201, 0, 0);
+}

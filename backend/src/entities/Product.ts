@@ -16,6 +16,7 @@ import { CartItem } from "./CartItem";
 import { OrderItem } from "./OrderItem";
 import { AttributeOptions } from "./AttributeOptions";
 import { Reviews } from "./Reviews";
+import { cp } from "node:fs";
 
 @Entity("product")
 export class Product {

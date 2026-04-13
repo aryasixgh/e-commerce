@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { ProductService } from '../product.service';
 import { AsyncPipe } from '@angular/common';
 import { ProductCardComponent } from '../product-card/product-card.component';
+import { BehaviorSubject, switchMap, tap } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-products',
@@ -10,29 +12,30 @@ import { ProductCardComponent } from '../product-card/product-card.component';
   styleUrl: './products.component.css',
 })
 export class ProductsComponent {
-  page: number = 1;
-  limit: number = 10;
-  pageNumbers!: number;
+  private pageSubejct = new BehaviorSubject<number>(1);
+  limit: number = 9;
+  totalPages: number = 0;
 
-  constructor(public productService: ProductService) {
-    this.productService.getAllProducts(this.page, this.limit).subscribe({
-      next: (res) => {
-        this.pageNumbers = res.data.totalPages;
-      },
-    });
-  }
+  products$ = this.pageSubejct.asObservable().pipe(
+    switchMap((page) => this.productService.getAllProducts(page, this.limit)),
+    tap((res) => (this.totalPages = res.data.totalPages)),
+  );
+
+  constructor(
+    public productService: ProductService,
+    private router: Router,
+  ) {}
 
   onNextPage() {
-    if (this.page < this.pageNumbers) {
-      this.page = this.page + 1;
-      this.productService.getAllProducts(this.page, this.limit).subscribe();
+    if (this.pageSubejct.value < this.totalPages) {
+      this.pageSubejct.next(this.pageSubejct.value + 1);
+      this.router.navigate(['/product']);
     }
   }
 
   onPreviousPage() {
-    if (this.page > 0) {
-      this.page = this.page - 1;
-      this.productService.getAllProducts(this.page, this.limit).subscribe();
+    if (this.pageSubejct.value > 1) {
+      this.pageSubejct.next(this.pageSubejct.value - 1);
     }
   }
 }

@@ -1,0 +1,5 @@
+@if (subCategories$ | async; as result) {
+  @for (item of result.data.subCategories; track item.id) {
+    <p>{{ item.name }}</p>
+  }
+}

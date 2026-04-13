@@ -1,3 +1,6 @@
-<div (click)="onProductDetails()">
+<div class="prod" (click)="onProductDetails()">
+  <img [src]="product.imageUrl" alt="Image" />
+  <h2>{{ product.id }}</h2>
   <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
 </div>

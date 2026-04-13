@@ -46,7 +46,7 @@ main {
   align-items: center; /* Horizontal Center */
   justify-content: center; /* Vertical Center */
   min-height: 80vh; /* Takes up most of the screen */
-  padding: 2rem;
+  /* padding: 2rem; */
 }
 
 /* 4. Form Styling (Makes forms look like forms) */

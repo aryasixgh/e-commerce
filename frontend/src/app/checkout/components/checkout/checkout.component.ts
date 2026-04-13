@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Observable, switchMap, tap } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EMPTY, from, Observable, switchMap, tap } from 'rxjs';
 import { PaymentMethod, Product } from '../../../products/product.models';
 import { CheckoutService } from '../../checkout.service';
-import { FormsModule } from '@angular/forms';
+import { CheckboxControlValueAccessor, FormsModule } from '@angular/forms';
 import { ProductService } from '../../../products/product.service';
 import { AsyncPipe } from '@angular/common';
 import Swal from 'sweetalert2';
+// import { Router } from 'express';
 
 @Component({
   selector: 'app-checkout',
@@ -24,6 +25,7 @@ export class CheckoutComponent implements OnInit {
   ];
   constructor(
     private routes: ActivatedRoute,
+    private router: Router,
     public checkoutService: CheckoutService,
     public productService: ProductService,
   ) {}
@@ -39,15 +41,36 @@ export class CheckoutComponent implements OnInit {
     this.checkoutService
       .buyNow()
       .pipe(
-        tap((res) => {
-          Swal.fire({
-            title: res.message,
-            text: `Order Confirmed, proceed to payment`,
-            icon: 'success',
-            confirmButtonText: 'Click to pay',
-          });
+        switchMap((res) => {
+          return from(
+            Swal.fire({
+              title: res.message,
+              text: `Order Confirmed, proceed to payment`,
+              icon: 'success',
+              showCancelButton: true,
+              confirmButtonText: 'Click to pay',
+              cancelButtonText: 'Cancel',
+            }),
+          ).pipe(
+            switchMap((result) => {
+              if (result.isConfirmed) {
+                Swal.fire({
+                  title: 'Processing payment...',
+                  text: 'Please wait while we process your transaction.',
+                  allowOutsideClick: false,
+                  didOpen: () => {
+                    Swal.showLoading();
+                  },
+                });
+
+                return this.checkoutService.mockPay(Number(res.data.order.id));
+              } else {
+                // User cancelled, we stop the stream here
+                return EMPTY;
+              }
+            }),
+          );
         }),
-        switchMap((res) => this.checkoutService.mockPay(res.data.id)),
       )
       .subscribe({
         next: (res) => {
@@ -56,6 +79,9 @@ export class CheckoutComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Close',
           });
+          this.router.navigate([
+            `/checkout/order-summary/${res.data.order.id}`,
+          ]);
         },
         error: (err) => {
           console.error('An error occurred:', err);

@@ -1,0 +1,6 @@
+@if (category$ | async; as categories) {
+  @for (item of categories.data.categories; track item.id) {
+    <h2>{{ item.name }}</h2>
+    <app-sub-categories [categoryId]="item.id" />
+  }
+}

@@ -9,36 +9,18 @@ import { BehaviorSubject, Observable, tap } from 'rxjs';
 export class ProductService {
   private baseUrl = '/api';
 
-  allProducts = new BehaviorSubject<AllProducts | null>(null);
-  singleProduct = new BehaviorSubject<Product | null>(null);
-  singleProduct$ = this.singleProduct.asObservable();
-
-  constructor(private httpClient: HttpClient) {
-    this.getAllProducts(1, 10).subscribe();
-  }
+  constructor(private httpClient: HttpClient) {}
 
   getAllProducts(page: number, limit: number): Observable<AllProducts> {
     console.log('Getting all products');
-    return this.httpClient
-      .get<AllProducts>(
-        `${this.baseUrl}/product/get?page=${page}&limit=${limit}`,
-      )
-      .pipe(
-        tap((res) => {
-          this.allProducts.next(res);
-        }),
-      );
+    return this.httpClient.get<AllProducts>(
+      `${this.baseUrl}/product/get?page=${page}&limit=${limit}`,
+    );
   }
 
   getProductDetails(productId: number) {
-    return this.httpClient
-      .get<Product>(`${this.baseUrl}/product/get/${productId}`)
-      .pipe(
-        tap((res) => {
-          this.singleProduct.next(res);
-        }),
-      );
+    return this.httpClient.get<Product>(
+      `${this.baseUrl}/product/get/${productId}`,
+    );
   }
-
-
 }

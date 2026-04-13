@@ -1,4 +1,11 @@
-div :hover {
+.prod {
+  display: grid;
   cursor: pointer;
-  background-color: rgba(1, 1, 1, 0.3);
+  margin: 10px;
+  padding: 1rem;
+}
+
+.prod img {
+  height: 100px;
+  border: 1px solid black;
 }

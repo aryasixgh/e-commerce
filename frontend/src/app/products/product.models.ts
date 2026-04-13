@@ -50,6 +50,7 @@ export interface Product {
  */
 
 export type PaymentMethod = 'DEBITCARD' | 'CREDITCARD' | 'COD' | 'BANKTRANSFER';
+
 export type OrderStatus =
   | 'PENDING'
   | 'PAID'
@@ -76,10 +77,12 @@ export interface BuyNowRes {
 }
 
 export interface Order {
-  paymentMethod: PaymentMethod;
-  createdAt: string;
-  subTotal: number;
-  status: OrderStatus;
-  user: { id: number };
-  id: number;
+  order: {
+    id: number;
+    paymentMethod: PaymentMethod;
+    createdAt: string;
+    subTotal: number;
+    status: OrderStatus;
+    user: { id: number };
+  };
 }

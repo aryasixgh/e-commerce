@@ -1,14 +1,23 @@
-<p>products works!</p>
-@if (productService.allProducts | async; as products) {
-  <h1>{{ products.data.totalItems }}</h1>
-  @for (item of products.data.products; track $index) {
-    <app-product-card [product]="item" />
+<div class="container">
+  @if (products$ | async; as products) {
+    <div class="product-grid">
+      @for (item of products.data.products; track item.id) {
+        <div class="product-card">
+          <app-product-card [product]="item" />
+          <button>Add To cart</button>
+        </div>
+      }
+    </div>
+    <!-- <br />
+    <br />
+    <hr /> -->
+
+    <div class="navigation-buttons">
+      <button (click)="onPreviousPage()">Previous Page</button>
+      <h4>{{ products.data.page }}</h4>
+      <button (click)="onNextPage()">Next Page</button>
+    </div>
+  } @else {
+    <h1>Nothing</h1>
   }
-  <div>
-    <button (click)="onPreviousPage()">Previous Page</button>
-    <h4>{{ products.data.page }}</h4>
-    <button (click)="onNextPage()">Next Page</button>
-  </div>
-} @else {
-  <h1>Nothing</h1>
-}
+</div>

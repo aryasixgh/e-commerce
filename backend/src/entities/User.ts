@@ -7,6 +7,7 @@ import {
 } from "typeorm";
 import { CartItem } from "./CartItem";
 import { Order } from "./Order";
+import { Address } from "./Address";
 
 export enum UserRole {
   ADMIN = "ADMIN",
@@ -43,4 +44,8 @@ export class User {
   // One side of User -> Order
   @OneToMany(() => Order, (order) => order.user)
   order!: Order[];
+
+  // One side of User -> Adress
+  @OneToMany(() => Address, (address) => address.user)
+  address!: Address[];
 }

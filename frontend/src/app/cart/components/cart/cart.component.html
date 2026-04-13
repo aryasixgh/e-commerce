@@ -1,0 +1,65 @@
+@if (cartItem$ | async; as cart) {
+  @for (item of cart.data.cart; track item.id) {
+    <div class="cart-item">
+      <h1>{{ item.product.name }}</h1>
+      <h2>Price: {{ item.product.price }}</h2>
+      <h3>Added On: {{ item.addedOn }}</h3>
+      <div class="inline">
+        <h2>Quantity</h2>
+
+        @if (item.itemQuantity === 1) {
+          <button class="delete" (click)="onRemoveItem(item.id)">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#FFFFFF"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+          </button>
+        } @else {
+          <button class="delete" (click)="onRemoveItem(item.id)">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#FFFFFF"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+          </button>
+          <button (click)="onReduceQuantity(item.id)">-</button>
+        }
+
+        <h2>{{ item.itemQuantity }}</h2>
+        <button
+          (click)="
+            onIncreaseQuantity({
+              itemId: item.product.id,
+              itemQty: 1,
+            })
+          "
+        >
+          +
+        </button>
+      </div>
+      <hr />
+    </div>
+  }
+  <br />
+  <h4>Select payment method</h4>
+  <select name="paymentMethod" [(ngModel)]="paymentMethod">
+    @for (item of paymentMethods; track $index) {
+      <option [value]="item">{{ item }}</option>
+    }
+  </select>
+  <h1>Total: {{ cart.data.totalPrice }}</h1>
+  <button (click)="onPlaceCartOrder()">Place Order</button>
+}

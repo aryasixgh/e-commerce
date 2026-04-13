@@ -1,0 +1,16 @@
+<h1>Order Summary</h1>
+<h2>Date: {{ orderSummary.data.order.createdAt }}</h2>
+<h2>Total: ${{ orderSummary.data.order.subTotal }}</h2>
+<h2>Payment Method: {{ orderSummary.data.order.paymentMethod }}</h2>
+<br />
+<h1>Items</h1>
+@for (item of orderSummary.data.order.orderItem; track item.id) {
+  <hr />
+  <h1>{{ item.product.name }}</h1>
+  <p>{{ item.product.description }}</p>
+  <h3>Price at Purchase: {{ item.priceAtPurchase }}</h3>
+  <h3>Quantity: {{ item.quantity }}</h3>
+}
+<hr />
+<br />
+<a routerLink="">Continue Shopping</a>

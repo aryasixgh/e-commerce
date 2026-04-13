@@ -1,6 +1,6 @@
 <nav>
   <div>
-    <a routerLink="/product">Home</a>
+    <a routerLink="">Home</a>
     <a *appAllowedRoles="['ADMIN']" routerLink="/admin/user-dashboard"
       >User Dashboard</a
     >
@@ -9,10 +9,11 @@
       >Products' Dashboard</a
     >
   </div>
-  <div class="align-right">
+  <div>
     @if (authService.currentUser | async; as user) {
-      <div>
-        Name: {{ user.name }}
+      <div class="user-side">
+        <h3>Name: {{ user.name }}</h3>
+        <a routerLink="/cart">View Cart</a>
         <button (click)="onLogout()">logout</button>
       </div>
     } @else {

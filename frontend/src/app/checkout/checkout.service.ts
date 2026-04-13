@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BuyNowReq, BuyNowRes } from '../products/product.models';
-import { MockPayRes } from './checkout.models';
+import { MockPayRes, SingleOrderHistory } from './checkout.models';
 
 @Injectable({
   providedIn: 'root',
@@ -24,6 +24,12 @@ export class CheckoutService {
     return this.httpClient.patch<MockPayRes>(
       `${this.baseUrl}/order/pay/${orderId}`,
       {},
+    );
+  }
+
+  orderSummary(orderId: number) {
+    return this.httpClient.get<SingleOrderHistory>(
+      `${this.baseUrl}/order/history/${orderId}`,
     );
   }
 }
