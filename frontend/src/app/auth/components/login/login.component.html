@@ -1,0 +1,38 @@
+<form (ngSubmit)="onLogin()" #loginFOrm="ngForm">
+  <h1>Login User</h1>
+  <label for="email">Email</label>
+  <input
+    [ngClass]="{
+      invalid: errorMessage || (nameVar.touched && nameVar.invalid),
+    }"
+    name="email"
+    #nameVar="ngModel"
+    type="text"
+    required
+    [(ngModel)]="loginBody.email"
+    (input)="errorMessage = ''"
+  />
+
+  <label for="password">Password</label>
+  <input
+    [ngClass]="{
+      invalid: errorMessage || (passwordVar.touched && passwordVar.invalid),
+    }"
+    name="password"
+    #passwordVar="ngModel"
+    type="password"
+    required
+    [(ngModel)]="loginBody.password"
+    (input)="errorMessage = ''"
+  />
+
+  @if (errorMessage) {
+    <small>{{ errorMessage }}</small>
+  }
+
+  <button type="submit">Login</button>
+  <p>
+    New here? <a routerLink="/auth/register">Register</a> or
+    <a routerLink="/auth/forgot-password">Forgot Password</a>
+  </p>
+</form>

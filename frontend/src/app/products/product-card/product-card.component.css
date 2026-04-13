@@ -1,0 +1,4 @@
+div :hover {
+  cursor: pointer;
+  background-color: rgba(1, 1, 1, 0.3);
+}

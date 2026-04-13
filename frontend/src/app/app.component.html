@@ -1,0 +1,25 @@
+<nav>
+  <div>
+    <a routerLink="/product">Home</a>
+    <a *appAllowedRoles="['ADMIN']" routerLink="/admin/user-dashboard"
+      >User Dashboard</a
+    >
+
+    <a *appAllowedRoles="['ADMIN']" routerLink="/admin/product-dashboard"
+      >Products' Dashboard</a
+    >
+  </div>
+  <div class="align-right">
+    @if (authService.currentUser | async; as user) {
+      <div>
+        Name: {{ user.name }}
+        <button (click)="onLogout()">logout</button>
+      </div>
+    } @else {
+      <a routerLink="/auth/login">Login</a>
+    }
+  </div>
+</nav>
+<main>
+  <router-outlet />
+</main>

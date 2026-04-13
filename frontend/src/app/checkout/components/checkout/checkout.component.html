@@ -1,0 +1,20 @@
+@if (product$ | async; as product) {
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
+  <h2>Item Price: {{ product.price }}</h2>
+  <h2>Quantity: {{ checkoutService.buyNowDetails.itemQty }}</h2>
+  <h2>Total: {{ checkoutService.buyNowDetails.itemQty * product.price }}</h2>
+}
+<br />
+<h3>Select Payment Method</h3>
+<select
+  name="paymentMethod"
+  [(ngModel)]="checkoutService.buyNowDetails.paymentMethod"
+>
+  @for (item of paymentMethod; track $index) {
+    <option [value]="item">{{ item }}</option>
+  }
+</select>
+<br />
+<br />
+<button (click)="onPayment()">Place Order and Pay</button>

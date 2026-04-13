@@ -1,0 +1,7 @@
+<div class="user-card">
+  <h1>{{ user.id }}</h1>
+  <h1>{{ user.email }}</h1>
+  <h1>{{ user.name }}</h1>
+  <button *ngIf="user.isLocked" (click)="onUnlock(user.id)">Unlock</button>
+  <button *ngIf="!user.isLocked" (click)="onLock(user.id)">Lock</button>
+</div>

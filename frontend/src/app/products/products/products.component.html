@@ -1,0 +1,14 @@
+<p>products works!</p>
+@if (productService.allProducts | async; as products) {
+  <h1>{{ products.data.totalItems }}</h1>
+  @for (item of products.data.products; track $index) {
+    <app-product-card [product]="item" />
+  }
+  <div>
+    <button (click)="onPreviousPage()">Previous Page</button>
+    <h4>{{ products.data.page }}</h4>
+    <button (click)="onNextPage()">Next Page</button>
+  </div>
+} @else {
+  <h1>Nothing</h1>
+}

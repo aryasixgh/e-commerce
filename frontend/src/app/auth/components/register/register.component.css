@@ -1,0 +1,33 @@
+.password-strength {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+progress {
+  appearance: none; /* Removes default OS styling */
+  width: 100%;
+  height: 10px;
+}
+.weak::-webkit-progress-value {
+  background-color: #ff4d4d;
+}
+.medium::-webkit-progress-value {
+  background-color: #ffa500;
+}
+.strong::-webkit-progress-value {
+  background-color: #2ecc71;
+}
+.verystrong::-webkit-progress-value {
+  background-color: #008000;
+}
+
+.password-input {
+}
+
+.password-input button {
+  position: relative;
+  top: 0.3rem;
+  background-color: transparent;
+  padding: 0.2rem;
+}

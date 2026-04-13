@@ -1,0 +1,113 @@
+/* 1. Global Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  color: #1a202c;
+  background-color: #f8fafc;
+}
+
+/* 2. Simple Navigation */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #3182ce;
+  font-weight: 500;
+  margin: 0.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: #3182ce;
+  font-weight: 500;
+}
+
+/* 3. The "Bang in the Center" Logic */
+/* We target 'main' as the container for your <router-outlet> */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Horizontal Center */
+  justify-content: center; /* Vertical Center */
+  min-height: 80vh; /* Takes up most of the screen */
+  padding: 2rem;
+}
+
+/* 4. Form Styling (Makes forms look like forms) */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem; /* Natural spacing between inputs */
+  width: 100%;
+  max-width: 400px; /* Keeps forms from getting awkwardly wide */
+  padding: 2rem;
+  background: white;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+form small {
+  color: red;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: -0.5rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.7rem;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background-color: #2b6cb0;
+}
+
+/* 5. Utility for Spacing */
+section {
+  width: 100%;
+  max-width: 800px; /* Standard reading width */
+  margin-bottom: 2rem;
+}
+
+input.invalid {
+  border-color: red;
+}
+
+/* input.ng-touched.ng-invalid {
+  border-color:  red;
+} */
