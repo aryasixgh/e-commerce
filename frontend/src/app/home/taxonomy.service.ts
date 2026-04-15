@@ -26,4 +26,10 @@ export class TaxonomyService {
       `${this.baseUrl}/taxonomy/sub-category/${categoryId}`,
     );
   }
+
+  getAllSubCategories() {
+    return this.httpClient.get<SubCategoryRes>(
+      `${this.baseUrl}/taxonomy/sub-category`,
+    );
+  }
 }

@@ -46,6 +46,34 @@ export const isAuth = (req: Request, res: Response, next: NextFunction) => {
 };
 
 /**
+ * Middleware to pass the role only, does not return an error
+ * @param req
+ * @param res
+ * @param next
+ */
+export const passRole = (req: Request, res: Response, next: NextFunction) => {
+  passport.authenticate(
+    "jwt",
+    { session: false },
+    (
+      err: AppError,
+      user: (User & { jti: string }) | false,
+      info: { message: string },
+    ) => {
+      if (err) {
+        return next(err);
+      }
+
+      if (!user) {
+        return next();
+      }
+
+      req.user = user;
+      next();
+    },
+  )(req, res, next);
+};
+/**
  * Middleware to check if an account is locked before logging in
  * @param req
  * @param res

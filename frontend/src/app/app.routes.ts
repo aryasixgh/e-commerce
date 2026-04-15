@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
@@ -8,13 +9,11 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
+    canActivate: [roleGuard(['ADMIN'])],
     loadChildren: () =>
       import(`./admin/admin.routes`).then((m) => m.ADMIN_ROUTES),
   },
-  {
-    path: '',
-    loadChildren: () => import('./home/home.routes').then((m) => m.HOME_ROUTES),
-  },
+
   {
     path: 'product',
     loadChildren: () =>
@@ -30,6 +29,14 @@ export const routes: Routes = [
     path: 'cart',
     canActivate: [authGuard],
     loadChildren: () => import(`./cart/cart.routes`).then((m) => m.CART_ROUTES),
+  },
+  {
+    path: '',
+    loadChildren: () => import('./home/home.routes').then((m) => m.HOME_ROUTES),
+  },
+  {
+    path: '**',
+    redirectTo: '',
   },
   //   { path: '', redirectTo: 'home' },
 ];

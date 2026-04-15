@@ -4,6 +4,7 @@ import { TaxonomyService } from '../../taxonomy.service';
 import { Observable } from 'rxjs';
 import { SubCategoryRes } from '../../taxonomy.models';
 import { AsyncPipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sub-categories',
@@ -16,10 +17,19 @@ export class SubCategoriesComponent implements OnInit {
 
   subCategories$!: Observable<SubCategoryRes>;
 
-  constructor(private taxonomyService: TaxonomyService) {}
+  constructor(
+    private taxonomyService: TaxonomyService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     // throw new Error('Method not implemented.');
     this.subCategories$ = this.taxonomyService.getSubCategory(this.categoryId);
+  }
+
+  onClick(subCategoryId: number) {
+    this.router.navigate(['/product/results'], {
+      queryParams: { subCategoryId },
+    });
   }
 }

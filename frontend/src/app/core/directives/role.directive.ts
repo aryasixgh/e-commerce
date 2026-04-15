@@ -26,7 +26,7 @@ export class RoleDirective implements OnInit {
     this.authService.currentUser$.subscribe({
       next: (res) => {
         this.currentRole = res?.role || '';
-        console.log(this.currentRole);
+
         if (this.appAllowedRoles.includes(this.currentRole)) {
           this.viewContainer.createEmbeddedView(this.templateRef);
         } else {

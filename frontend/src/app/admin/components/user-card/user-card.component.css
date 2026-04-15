@@ -1,10 +1,17 @@
 .user-card {
-  width: 99vw;
+  width: 90vw;
   display: grid;
-  grid-template-columns: 0.1fr 1fr 1fr 0.3fr;
+  grid-template-columns: 0.1fr 1fr 1fr 0.5fr 0.5fr;
   padding: 1rem;
+  border: solid 0.1rem rgb(160, 160, 160);
+  border-radius: 0.4rem;
+  margin-top: 0.5rem;
 }
 .user-card:hover {
   background-color: rgba(0, 0, 0, 0.1);
   cursor: pointer;
+}
+
+.lock {
+  background-color: rgb(165, 1, 1);
 }

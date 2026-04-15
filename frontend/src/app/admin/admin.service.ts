@@ -58,5 +58,9 @@ export class AdminService {
     );
   }
 
-  getProducts() {}
+  // Product CRUD operations
+
+  editProduct(){
+    return 
+  }
 }

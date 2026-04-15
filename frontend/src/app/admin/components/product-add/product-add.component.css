@@ -1,0 +1,45 @@
+/* 4. Form Styling (Makes forms look like forms) */
+form {
+  display: flex;
+  margin-top: 2rem;
+  flex-direction: column;
+  gap: 0.8rem; /* Natural spacing between inputs */
+  width: 100%;
+  /* Keeps forms from getting awkwardly wide */
+  padding: 2rem;
+  background: white;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+form small {
+  color: red;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 1rem;
+}
+
+.action-buttons button {
+  width: 100%;
+}
+
+.action-buttons .cancel {
+  background-color: rgb(133, 133, 133);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+div {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

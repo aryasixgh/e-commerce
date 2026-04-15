@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 // import { CartService } from '../../cart.service';
 import { EMPTY, from, Observable, startWith, Subject, switchMap } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { CartService } from '../../cart.service';
 import { AddReq } from '../../cart.model';
 import Swal from 'sweetalert2';
@@ -10,11 +10,11 @@ import { FormsModule } from '@angular/forms';
 import { ReturnStatement } from '@angular/compiler';
 import { CheckoutService } from '../../../checkout/checkout.service';
 import { title } from 'node:process';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
-  imports: [AsyncPipe, FormsModule],
+  imports: [AsyncPipe, FormsModule, CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css',
 })

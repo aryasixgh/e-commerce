@@ -1,0 +1,109 @@
+.carousel-container {
+  position: relative;
+  width: 99vw;
+  max-width: 100vw;
+  max-height: 87vh;
+  margin: auto;
+  overflow: hidden; /* Hides the slides that aren't active */
+  /* border-radius: 8px; */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out; /* This creates the sliding animation */
+  width: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 87vh; /* Explicitly set height to match container */
+  position: relative;
+  overflow: hidden; /* Keeps caption within slide bounds */
+}
+.carousel-slide:hover {
+  cursor: pointer;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 87vh; /* Match the max-height of your container */
+  object-fit: cover; /* Key: This crops and centers the image */
+  display: block;
+}
+
+/* Indicators Styling */
+.indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.indicators span {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.indicators span.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+.type-grid {
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+.type-box {
+  padding: 2rem;
+}
+.type-box:hover {
+  /* background-color: rgba(1, 1, 1, 0.2); */
+  cursor: pointer;
+}
+.type-box h1:hover {
+  transform: scale(1.05);
+  transition-duration: 0.4s;
+}
+
+.non-car {
+  padding: 2rem;
+}
+.carousel-slide {
+  min-width: 100%;
+  position: relative; /* This is the anchor for the text */
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 10%; /* Move it up slightly */
+  left: 5%;
+  right: 5%;
+  z-index: 10;
+  color: white;
+  text-align: center; /* Optional: centers the text horizontally */
+}
+
+.carousel-caption h1 {
+  font-size: 2.5rem;
+  text-align: left;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  font-size: 100px;
+}
+
+.carousel-caption p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  text-align: left;
+  font-size: 20px;
+}

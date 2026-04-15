@@ -1,0 +1,64 @@
+<form (ngSubmit)="onEdit()" #editForm="ngForm">
+  <h1>Add Product</h1>
+  <div class="fields">
+    <div>
+      <label for="name">Name</label>
+      <input type="name" name="name" [(ngModel)]="productInfo.name" />
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+      <input
+        type="text"
+        name="description"
+        [(ngModel)]="productInfo.description"
+      />
+    </div>
+
+    <div>
+      <label for="price">Price</label>
+      <input type="text" name="price" [(ngModel)]="productInfo.price" />
+    </div>
+
+    <div>
+      <label for="stockQuantity">Stock Quantity</label>
+      <input
+        type="text"
+        name="stockQuantity"
+        [(ngModel)]="productInfo.stockQuantity"
+      />
+    </div>
+
+    <div>
+      <label for="subCategory">Sub Category</label>
+      <select name="" id="" [(ngModel)]="productInfo.subCategory">
+        @if (subCategories$ | async; as response) {
+          <h1>Loaded</h1>
+          <!-- <pre>{{ response | json }}</pre> -->
+          @for (
+            subCategory of response.data.subCategories;
+            track subCategory.id
+          ) {
+            <option [value]="subCategory">
+              {{ subCategory.name }}
+            </option>
+            <h1>{{ subCategory.name }}</h1>
+          }
+        } @else {
+          <option value="">Loading</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="image">Image</label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+  </div>
+  <div class="action-buttons">
+    <button type="button" (click)="onDiscard()" class="cancel">
+      Discard Changes
+    </button>
+    <button type="submit">Confirm Changes</button>
+  </div>
+</form>

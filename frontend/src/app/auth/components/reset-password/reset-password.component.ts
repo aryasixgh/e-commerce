@@ -4,6 +4,7 @@ import { ResetPassword } from '../../auth.model';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-reset-password',
@@ -55,7 +56,14 @@ export class ResetPasswordComponent {
   onResetPassword() {
     this.authService.resetPassword(this.resetBody).subscribe({
       next: (res) => {
-        console.log(res.message);
+        Swal.fire({
+          title: 'Success',
+          text: res.message,
+          icon: 'success',
+          confirmButtonText: 'Redirect to Login',
+        }).then(() => {
+          this.router.navigate(['/auth/login']);
+        });
       },
       error: (err) => {
         this.errorMessage = err.error.message;

@@ -4,10 +4,12 @@ import { BadRequestError } from "../utils/ErrorTypes.util";
 import { Product } from "../entities/Product";
 import { Brackets } from "typeorm";
 import { stringify } from "node:querystring";
+import { UserRole } from "../entities/User";
 
 export class ProductController {
   async getProducts(req: Request, res: Response, next: NextFunction) {
     try {
+      const userRole = req.user?.role;
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
       const {
@@ -28,6 +30,10 @@ export class ProductController {
         .leftJoinAndSelect("product.subCategory", "subCategory")
         .leftJoinAndSelect("subCategory.category", "category")
         .leftJoinAndSelect("category.type", "type");
+
+      if (userRole === UserRole.ADMIN) {
+        query.withDeleted();
+      }
 
       //SEARCH LOGIC
       if (search) {

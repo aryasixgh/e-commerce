@@ -1,65 +1,99 @@
 @if (cartItem$ | async; as cart) {
-  @for (item of cart.data.cart; track item.id) {
-    <div class="cart-item">
-      <h1>{{ item.product.name }}</h1>
-      <h2>Price: {{ item.product.price }}</h2>
-      <h3>Added On: {{ item.addedOn }}</h3>
-      <div class="inline">
-        <h2>Quantity</h2>
+  <div class="cart-wrapper">
+    <header class="cart-header">
+      <h2>Shopping Cart</h2>
+      <span class="item-count">{{ cart.data.cart.length }} Items</span>
+    </header>
 
-        @if (item.itemQuantity === 1) {
-          <button class="delete" (click)="onRemoveItem(item.id)">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="24px"
-              viewBox="0 -960 960 960"
-              width="24px"
-              fill="#FFFFFF"
-            >
-              <path
-                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-              />
-            </svg>
-          </button>
-        } @else {
-          <button class="delete" (click)="onRemoveItem(item.id)">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="24px"
-              viewBox="0 -960 960 960"
-              width="24px"
-              fill="#FFFFFF"
-            >
-              <path
-                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-              />
-            </svg>
-          </button>
-          <button (click)="onReduceQuantity(item.id)">-</button>
+    @if (cart.data.cart.length > 0) {
+      <div class="cart-list">
+        @for (item of cart.data.cart; track item.id) {
+          <div class="cart-item">
+            <div class="item-info">
+              <div class="item-details">
+                <h3 class="product-name">{{ item.product.name }}</h3>
+                <span class="added-date"
+                  >Added {{ item.addedOn | date: "MMM d" }}</span
+                >
+              </div>
+              <p class="item-price">{{ item.product.price | currency }}</p>
+            </div>
+
+            <div class="item-actions">
+              <div class="quantity-picker">
+                @if (item.itemQuantity > 1) {
+                  <button class="qty-btn" (click)="onReduceQuantity(item.id)">
+                    -
+                  </button>
+                } @else {
+                  <button
+                    class="qty-btn delete-inline"
+                    (click)="onRemoveItem(item.id)"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                      ></path>
+                    </svg>
+                  </button>
+                }
+                <span class="qty-number">{{ item.itemQuantity }}</span>
+                <button
+                  class="qty-btn"
+                  (click)="
+                    onIncreaseQuantity({ itemId: item.product.id, itemQty: 1 })
+                  "
+                >
+                  +
+                </button>
+              </div>
+
+              @if (item.itemQuantity > 1) {
+                <button class="text-delete" (click)="onRemoveItem(item.id)">
+                  Remove
+                </button>
+              }
+            </div>
+          </div>
         }
-
-        <h2>{{ item.itemQuantity }}</h2>
-        <button
-          (click)="
-            onIncreaseQuantity({
-              itemId: item.product.id,
-              itemQty: 1,
-            })
-          "
-        >
-          +
-        </button>
       </div>
-      <hr />
-    </div>
-  }
-  <br />
-  <h4>Select payment method</h4>
-  <select name="paymentMethod" [(ngModel)]="paymentMethod">
-    @for (item of paymentMethods; track $index) {
-      <option [value]="item">{{ item }}</option>
+
+      <footer class="cart-footer">
+        <div class="payment-box">
+          <label>Payment Method</label>
+          <select [(ngModel)]="paymentMethod" class="modern-select">
+            @for (method of paymentMethods; track method) {
+              <option [value]="method">{{ method }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <div class="total-row">
+            <span>Total Amount</span>
+            <span class="total-price">{{
+              cart.data.totalPrice | currency
+            }}</span>
+          </div>
+          <button class="checkout-btn" (click)="onPlaceCartOrder()">
+            Place Order
+          </button>
+        </div>
+      </footer>
+    } @else {
+      <div class="empty-cart">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <button class="continue-btn" routerLink="">Continue Shopping</button>
+      </div>
     }
-  </select>
-  <h1>Total: {{ cart.data.totalPrice }}</h1>
-  <button (click)="onPlaceCartOrder()">Place Order</button>
+  </div>
 }

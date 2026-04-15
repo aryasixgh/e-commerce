@@ -1,0 +1,83 @@
+/* Layout Wrapper */
+.main-page {
+  display: grid;
+  grid-template-columns: 280px 1fr; /* Fixed sidebar width, fluid content */
+  min-height: 100vh;
+  background-color: #f7fafc;
+}
+
+/* Sidebar Styling */
+.filter-tab {
+  background-color: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky; /* Keeps filter visible while scrolling products */
+  top: 0;
+  height: 100vh;
+}
+
+.filter-tab h1 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #2d3748;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-tab input {
+  padding: 0.6rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  width: 100%; /* Better than fixed 5rem */
+}
+
+/* Main Content Area */
+.content-area {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Search Bar Header */
+.search-form {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-pair {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-pair input {
+  flex-grow: 1;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+}
+
+/* Buttons */
+button {
+  padding: 0.75rem 1.5rem;
+  background-color: #4a5568;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background-color: #2d3748;
+}

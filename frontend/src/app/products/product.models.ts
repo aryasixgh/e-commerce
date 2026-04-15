@@ -1,3 +1,5 @@
+import { Expression } from '@angular/compiler';
+
 /**
  * Interfaces for Product response
  */
@@ -30,7 +32,7 @@ export interface SubCategory {
   id: number;
   name: string;
   description: string;
-  category: Category;
+  // category: Category;
 }
 
 export interface Product {
@@ -85,4 +87,30 @@ export interface Order {
     status: OrderStatus;
     user: { id: number };
   };
+}
+
+export interface DeleteProduct {
+  success: boolean;
+  message: string;
+  data: { product: Omit<Product, 'subCategory'> };
+}
+
+export interface UpdateProduct {
+  success: boolean;
+  message: string;
+  data: { product: UpdatedProduct };
+}
+
+export interface UpdatedProduct extends Omit<Product, 'subCategory'> {
+  attributeOptions: { id: number; value: string }[];
+}
+
+export interface SearchParams {
+  search: string;
+  inStock: string;
+  minPrice: number;
+  maxPrice: number;
+  subCategoryId: number;
+  categoryId: number;
+  typeId: number;
 }

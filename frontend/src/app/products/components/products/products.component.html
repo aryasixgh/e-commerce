@@ -1,0 +1,164 @@
+<!-- <div class="container">
+  @if (products$ | async; as products) {
+    <div class="product-grid">
+      @for (item of products.data.products; track item.id) {
+        <div class="product-card prod" (click)="onProductDetails(item.id)">
+          <img
+            [src]="`http://localhost:3000/${item.imageUrl}`"
+            [alt]="item.imageUrl"
+          />
+
+          <h2>{{ item.id }}</h2>
+          <h1>{{ item.name }}</h1>
+          <h3>{{ item.subCategory.name }}</h3>
+          <p>{{ item.description }}</p>
+          <h3>{{ item.price | currency }}</h3>
+          <div class="action-buttons">
+            <button
+              (click)="
+                onAddToCart({
+                  itemId: item.id,
+                  itemQty: 1,
+                })
+              "
+              *appAllowedRoles="['CUSTOMER']"
+            >
+              Add To cart
+            </button>
+            @if (onAdminDashboard) {
+              @if (item.deletedAt) {
+                <button
+                  (click)="onRestore(item.id)"
+                  class="restore"
+                  *appAllowedRoles="['ADMIN']"
+                >
+                  Restore
+                </button>
+              } @else {
+                <button
+                  (click)="onDelete(item.id)"
+                  class="delete"
+                  *appAllowedRoles="['ADMIN']"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="24px"
+                    viewBox="0 -960 960 960"
+                    width="24px"
+                    fill="#FFFFFF"
+                  >
+                    <path
+                      d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+                    />
+                  </svg>
+                </button>
+              }
+              <button
+                [routerLink]="`/admin/edit-product/${item.id}`"
+                *appAllowedRoles="['ADMIN']"
+              >
+                Edit
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="navigation-buttons">
+      <button (click)="onPreviousPage()">Previous Page</button>
+      <h4>{{ products.data.page }}</h4>
+      <button (click)="onNextPage()">Next Page</button>
+    </div>
+  } @else {
+    <h1>Loading</h1>
+  }
+</div> -->
+<div class="container">
+  @if (products$ | async; as products) {
+    <div class="product-grid">
+      @for (item of products.data.products; track item.id) {
+        <article class="product-card" (click)="onProductDetails(item.id)">
+          <img
+            [src]="'http://localhost:3000/' + item.imageUrl"
+            [alt]="item.name"
+          />
+
+          <div class="product-info">
+            <h2>ID: {{ item.id }}</h2>
+            <h1>{{ item.name }}</h1>
+            <h3>{{ item.subCategory.name }}</h3>
+            <p>
+              {{ item.description | slice: 0 : 100
+              }}{{ item.description.length > 100 ? "..." : "" }}
+            </p>
+            <p class="price">{{ item.price | currency }}</p>
+          </div>
+
+          <div class="action-buttons" (click)="$event.stopPropagation()">
+            <button
+              *appAllowedRoles="['CUSTOMER']"
+              class="btn-primary"
+              (click)="onAddToCart({ itemId: item.id, itemQty: 1 })"
+            >
+              Add To Cart
+            </button>
+
+            @if (onAdminDashboard) {
+              @if (item.deletedAt) {
+                <button
+                  (click)="onRestore(item.id)"
+                  class="btn-restore"
+                  *appAllowedRoles="['ADMIN']"
+                >
+                  Restore
+                </button>
+              } @else {
+                <button
+                  (click)="onDelete(item.id)"
+                  class="btn-delete"
+                  *appAllowedRoles="['ADMIN']"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="20"
+                    viewBox="0 -960 960 960"
+                    width="20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+                    />
+                  </svg>
+                </button>
+              }
+              <button
+                [routerLink]="`/admin/edit-product/${item.id}`"
+                class="btn-restore"
+                *appAllowedRoles="['ADMIN']"
+              >
+                Edit
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <nav class="navigation-buttons">
+      <button
+        class="btn-restore"
+        (click)="onPreviousPage()"
+        [disabled]="products.data.page === 1"
+      >
+        Previous
+      </button>
+      <span class="page-indicator">Page {{ products.data.page }}</span>
+      <button class="btn-restore" (click)="onNextPage()">Next</button>
+    </nav>
+  } @else {
+    <div class="loading-state">
+      <h1>Loading products...</h1>
+    </div>
+  }
+</div>

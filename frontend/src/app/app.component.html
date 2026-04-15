@@ -13,7 +13,7 @@
     @if (authService.currentUser | async; as user) {
       <div class="user-side">
         <h3>Name: {{ user.name }}</h3>
-        <a routerLink="/cart">View Cart</a>
+        <a *appAllowedRoles="['CUSTOMER']" routerLink="/cart">View Cart</a>
         <button (click)="onLogout()">logout</button>
       </div>
     } @else {

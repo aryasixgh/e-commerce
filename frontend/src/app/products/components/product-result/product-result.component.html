@@ -1,0 +1,52 @@
+<div class="main-page">
+  <aside class="filter-tab">
+    <h1>Filters</h1>
+
+    <div class="filter-group">
+      <label for="minPrice">Min Price</label>
+      <input
+        id="minPrice"
+        type="number"
+        step="100"
+        name="minPrice"
+        placeholder="0"
+        [(ngModel)]="searchParamsFake.minPrice"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="maxPrice">Max Price</label>
+      <input
+        id="maxPrice"
+        type="number"
+        step="100"
+        name="maxPrice"
+        placeholder="Any"
+        [(ngModel)]="searchParamsFake.maxPrice"
+      />
+    </div>
+
+    <button (click)="onFilter()">Apply Filters</button>
+  </aside>
+
+  <main class="content-area">
+    <header class="search-form">
+      <div class="filter-group">
+        <label for="search">Search Products</label>
+        <div class="search-pair">
+          <input
+            id="search"
+            type="text"
+            name="search"
+            placeholder="Search by name..."
+            [(ngModel)]="searchParamsFake.search"
+            (keyup.enter)="onFilter()"
+          />
+          <button (click)="onFilter()">Search</button>
+        </div>
+      </div>
+    </header>
+
+    <app-products [searchParams]="searchParams" />
+  </main>
+</div>

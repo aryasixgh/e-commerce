@@ -89,7 +89,27 @@ export class TaxonomyController {
 
       res.status(200).json({
         success: true,
-        message: "Listing all categories in type",
+        message: "Listing all sub-categories in categories",
+        data: { subCategories },
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getAllSubCategories = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const subCategoryRepo = AppDataSource.getRepository(SubCategory);
+
+      const subCategories = await subCategoryRepo.find();
+
+      res.status(200).json({
+        success: true,
+        message: "Listing all sub-categories",
         data: { subCategories },
       });
     } catch (err) {

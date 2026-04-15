@@ -1,0 +1,72 @@
+<form (ngSubmit)="onAdd()" #addForm="ngForm">
+  <h1>Add Product</h1>
+  <div class="fields">
+    <div>
+      <label for="name">Name</label>
+      <input type="name" required name="name" [(ngModel)]="productInfo.name" />
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+      <input
+        type="text"
+        name="description"
+        required
+        [(ngModel)]="productInfo.description"
+      />
+    </div>
+
+    <div>
+      <label for="price">Price</label>
+      <input
+        type="text"
+        required
+        name="price"
+        [(ngModel)]="productInfo.price"
+      />
+    </div>
+
+    <div>
+      <label for="stockQuantity">Stock Quantity</label>
+      <input
+        type="text"
+        name="stockQuantity"
+        required
+        [(ngModel)]="productInfo.stockQuantity"
+      />
+    </div>
+
+    <div>
+      <label for="subCategory">Sub Category</label>
+      <select name="subcat" [(ngModel)]="subCatId">
+        @if (subCategories$ | async; as response) {
+          <h1>Loaded</h1>
+
+          @for (
+            subCategory of response.data.subCategories;
+            track subCategory.id
+          ) {
+            <option [value]="subCategory.id">
+              {{ subCategory.name }}
+            </option>
+          }
+        }
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="image">Image</label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+  </div>
+  <div class="action-buttons">
+    <button (click)="onDiscard()" class="cancel">Dsicard Changes</button>
+    <button type="submit">Create</button>
+  </div>
+</form>
+<!-- @if (subCategories$ | async; as response) {
+  <h1>response</h1>
+  <pre>{{ response | json }}</pre>
+} @else {
+  <h1>Loading</h1>
+} -->

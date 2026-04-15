@@ -1,1 +1,12 @@
-<p>product-dashboard works!</p>
+<div class="full">
+    <form action="">
+      <label for="search">Search</label>
+      <div class="search-bar">
+        <input type="search" />
+        <button>Search</button>
+        <a routerLink="/admin/add-product"> Create Product</a>
+      </div>
+    </form>
+    
+    <app-products [onAdminDashboard]="true" />
+</div>

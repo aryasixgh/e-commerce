@@ -59,6 +59,7 @@ AdminRouter.post(
   "/create-product",
   isAuth,
   authorize([UserRole.ADMIN]),
+  upload.single("image"),
   adminController.createProduct,
 );
 AdminRouter.delete(

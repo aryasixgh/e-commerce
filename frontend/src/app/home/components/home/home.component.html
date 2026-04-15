@@ -1,0 +1,34 @@
+<div class="carousel-container">
+  <div
+    class="carousel-track"
+    [ngStyle]="{ transform: 'translateX(-' + currentIndex * 100 + '%)' }"
+  >
+    @for (img of images; track img.id) {
+      <div (click)="goToType(img.id)" class="carousel-slide">
+        <img [src]="img.url" alt="Carousel image" />
+
+        <div class="carousel-caption">
+          <h1>{{ img.title }}</h1>
+          <p>{{ img.description }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="non-car">
+  @if (type$ | async; as response) {
+    <h2>Browse By Category</h2>
+    <div class="type-grid">
+      @for (type of response.data.types; track type.id) {
+        <div class="type-box">
+          <h1>{{ type.name }}</h1>
+          <hr />
+          <app-categories [typeId]="type.id" />
+        </div>
+      }
+    </div>
+  }
+  <h2>All Products</h2>
+  <app-products />
+</div>

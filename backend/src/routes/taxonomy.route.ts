@@ -11,5 +11,6 @@ TaxonomyRouter.get(
   "/sub-category/:categoryId",
   taxonomyController.getSubcategoriesByCategory,
 );
+TaxonomyRouter.get("/sub-category", taxonomyController.getAllSubCategories);
 
 export default TaxonomyRouter;

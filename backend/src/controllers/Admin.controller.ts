@@ -3,16 +3,12 @@ import { AppDataSource } from "../data.source";
 import { User, UserRole } from "../entities/User";
 import { BadRequestError } from "../utils/ErrorTypes.util";
 import { sessionStore } from "../utils/SessionStore.util";
-import { COOKIE_NAME } from "../middleware/passport.middleware";
 import { Order } from "../entities/Order";
-
 import { Product } from "../entities/Product";
 import { SubCategory } from "../entities/SubCategory";
 import { AttributeOptions } from "../entities/AttributeOptions";
-import { REPLCommand } from "node:repl";
-import { ListIndexesCursor } from "typeorm";
-import { hasUncaughtExceptionCaptureCallback } from "node:process";
-import { parse } from "node:path";
+import fs from "fs";
+import path from "path";
 
 interface PassportSession {
   passport?: {
@@ -228,11 +224,16 @@ export class AdminController {
         name,
         description,
         price,
-        imageUrl,
+
         stockQuantity,
         subCategoryId,
         attributeOptionIds,
       } = req.body;
+
+      if (!name || !description || !path || !stockQuantity || !subCategoryId) {
+        return next(new BadRequestError("All fields are required"));
+      }
+
       const productRepo = AppDataSource.getRepository(Product);
       const subCategoryRepo = AppDataSource.getRepository(SubCategory);
       const attributeOptionsRepo =
@@ -256,7 +257,14 @@ export class AdminController {
           .where("option.id IN (:...ids)", { ids: attributeOptionIds })
           .getMany();
       }
+      // handling Image upload using Multer
+      let imageUrl = "";
+      if (req.file) {
+        // adjust to reach root IMPORTANT
 
+        // asigning new path
+        imageUrl = `uploads/products/${req.file.filename}`;
+      }
       if (
         attributeOptionIds &&
         attributeOptions.length !== attributeOptionIds.length
@@ -308,6 +316,8 @@ export class AdminController {
 
       await productRepo.softDelete({ id: productId });
 
+      product.deletedAt = new Date();
+
       res
         .status(200)
         .json({ success: true, message: "Removed Product", data: { product } });
@@ -351,8 +361,34 @@ export class AdminController {
         return next(new BadRequestError("Product does not exist"));
       }
 
+      // handling Image upload using Multer
       if (req.file) {
-        product.imageUrl = req.file.path;
+        if (product.imageUrl) {
+          // adjust to reach root IMPORTANT
+          const oldFileName = path.basename(product.imageUrl);
+          const oldFilePath = path.join(
+            __dirname,
+            "..",
+            "..",
+            "uploads",
+            "products",
+            oldFileName,
+          );
+          try {
+            console.log("Trying old fole");
+            if (fs.existsSync(oldFilePath)) {
+              console.log("Should try here i guess");
+              fs.unlinkSync(oldFilePath);
+            } else {
+              console.log("Old file not found deleting");
+            }
+          } catch (err) {
+            console.log("Error delting old file", err);
+            // return next(new BadRequestError("Error deleting old file"));
+          }
+        }
+        // asigning new path
+        product.imageUrl = `uploads/products/${req.file.filename}`;
       }
 
       // Check if sub category exists
@@ -391,25 +427,6 @@ export class AdminController {
         // perform update
         product.attributeOptions = attributeOptions;
       }
-
-      //   if (attributeOptionIds) {
-      //     let attributeOptions: AttributeOptions[] = [];
-
-      //     if (attributeOptionIds && attributeOptionIds.length > 0) {
-      //       attributeOptions = await attributeOptionsRepo
-      //         .createQueryBuilder("option")
-      //         .where("option.id IN (:...ids)", { ids: attributeOptionIds })
-      //         .getMany();
-      //     }
-
-      //     if (attributeOptions.length !== attributeOptionIds.length) {
-      //       return next(
-      //         new BadRequestError("One or more attreivute optiosn are invalid "),
-      //       );
-      //     }
-      //     // perform update
-      //     product.attributeOptions = attributeOptions;
-      //   }
 
       // Perform updates
       //   "undelete" an item

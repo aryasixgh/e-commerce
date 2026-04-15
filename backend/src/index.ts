@@ -13,6 +13,7 @@ import OrderRouter from "./routes/order.route";
 import ProductRouter from "./routes/product.route";
 import TaxonomyRouter from "./routes/taxonomy.route";
 import AttributeRouter from "./routes/attribute.route";
+import path from "path";
 
 async function main() {
   const app = express();
@@ -28,7 +29,7 @@ async function main() {
   initCronJobs();
 
   //multer init
-  app.use("/uploads", express.static("uploads"));
+  app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
   // session init
   app.use(
@@ -47,6 +48,14 @@ async function main() {
   // passport init
   app.use(passport.initialize());
   app.use(passport.session());
+
+  const angularDistPath = path.join(__dirname, "public", "frontend", "browser");
+
+  app.use(express.static(angularDistPath));
+
+  // app.get("/*", (req, res) => {
+  //   res.sendFile(path.join(angularDistPath, "index.html"));
+  // });
 
   // routes
   app.use("/api/auth", AuthRouter);

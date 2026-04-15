@@ -15,7 +15,7 @@ export class LoginComponent {
   errorMessage: string = '';
 
   loginBody: Login = { email: '', password: '' };
-  
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -23,7 +23,11 @@ export class LoginComponent {
   onLogin() {
     this.authService.login(this.loginBody).subscribe({
       next: (res) => {
-        this.router.navigate(['']);
+        if (res.data.user.role === 'ADMIN') {
+          this.router.navigate(['/admin/product-dashboard']);
+        }else{
+          this.router.navigate([''])
+        }
       },
       error: (err) => {
         this.errorMessage = err.error.message;
